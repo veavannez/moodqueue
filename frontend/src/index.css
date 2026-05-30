@@ -1,0 +1,1383 @@
+@import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@800;900&family=VT323&family=DM+Sans:wght@400;500;700&family=Share+Tech+Mono&family=Space+Grotesk:wght@500;700&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --black: #faf9f6; /* Stark Newsprint Off-White */
+  --surface: #ffffff; 
+  --surface2: rgba(255, 255, 255, 0.95);
+  --surface3: rgba(245, 245, 245, 1);
+  --border: #000000; /* Brutalist thick black ink border */
+  --border-hover: #0055ff;
+  --orange: #0055ff; /* Electric Cobalt Blue Accent */
+  --orange-dim: rgba(0, 85, 255, 0.08);
+  --orange-glow: rgba(0, 85, 255, 0.25);
+  --accent2: #000000; /* High Contrast Ink Black */
+  --accent2-dim: rgba(0, 0, 0, 0.05);
+  --accent2-glow: rgba(0, 0, 0, 0.15);
+  --mustard: #ffeb3b; /* skate zine yellow */
+  --teal: #1a1a1a; 
+  --cream: #f4f3f0; 
+  --cream-bright: #000000; 
+  --white: #ffffff;
+  --white-60: rgba(0,0,0,0.6);
+  --white-30: rgba(0,0,0,0.3);
+  --white-10: rgba(0,0,0,0.1);
+  --font-display: 'Unbounded', sans-serif; /* Oversized heavy brutalist display font */
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'VT323', 'Share Tech Mono', monospace;
+  --radius: 0px; /* Neo-brutalism sharp angular zine edges */
+  --radius-sm: 0px;
+  --transition: 0.15s ease-in-out;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: #faf9f6;
+  color: #000000;
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Authentic physical zine photocopy halftone/noise overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.07'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.55;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: var(--font-body);
+}
+
+input, select {
+  font-family: var(--font-body);
+}
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: #000000; border: 2px solid var(--black); }
+::-webkit-scrollbar-thumb:hover { background: var(--orange); }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+  50% { transform: translateY(-6px) rotate(1deg); }
+}
+@keyframes floatReverse {
+  0%, 100% { transform: translateY(0px) rotate(2deg); }
+  50% { transform: translateY(-8px) rotate(-1.5deg); }
+}
+@keyframes tickerMove {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes waveBar {
+  0%, 100% { transform: scaleY(0.4); }
+  50% { transform: scaleY(1); }
+}
+@keyframes progressMove {
+  0% { background-position: 0% 0%; }
+  100% { background-position: -200% 0%; }
+}
+
+.brutalist-marquee-container {
+  overflow: hidden;
+  white-space: nowrap;
+  width: 100%;
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.brutalist-marquee-text {
+  display: inline-block;
+  font-family: 'Unbounded', sans-serif;
+  font-size: 7.5vw;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: rgba(0, 85, 255, 0.05); /* Extremely subtle blue watermarks */
+  animation: tickerMove 28s linear infinite;
+  letter-spacing: -2px;
+}
+
+.grid-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  z-index: 10;
+  max-width: 480px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+  .grid-content {
+    max-width: 100%;
+    padding: 0 16px;
+  }
+}
+
+/* Premium Industry-Standard UI/UX Hover Animations */
+.nav-link-btn {
+  transition: color 0.2s ease-in-out, transform 0.2s ease !important;
+}
+.nav-link-btn:hover {
+  color: #0055ff !important;
+}
+.footer-link-box {
+  transition: all 0.2s ease-in-out !important;
+}
+.footer-link-box:hover {
+  color: #0055ff !important;
+  border-bottom-color: #0055ff !important;
+}
+.footer-link-box:hover span {
+  color: #0055ff !important;
+}
+.footer-sub-btn {
+  transition: color 0.2s ease-in-out !important;
+}
+.footer-sub-btn:hover {
+  color: #0055ff !important;
+}
+.spotify-brand-btn {
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+.spotify-brand-btn:hover {
+  background: #1ed760 !important; /* Brighter Spotify hover green */
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(29, 185, 84, 0.35) !important;
+}
+.modal-close-trigger {
+  transition: color 0.15s ease !important;
+}
+.modal-close-trigger:hover {
+  color: #0055ff !important;
+}
+
+/* ==========================================================================
+   HIGH-END SLEEK EDITORIAL AESTHETICS (HYPEBEAST / STÜSSY CAMPAIGNS)
+   ========================================================================== */
+
+/* Elegant Hero Header */
+.editorial-hero-header {
+  width: 100%;
+  max-width: 800px;
+  margin: 50px auto 35px auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  z-index: 10;
+  position: relative;
+  padding: 0 16px;
+  animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.editorial-title {
+  font-family: var(--font-display);
+  font-size: clamp(38px, 6vw, 76px);
+  font-weight: 900;
+  color: #000000;
+  text-transform: uppercase;
+  letter-spacing: -3.5px;
+  line-height: 0.9;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.editorial-subtitle {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 800;
+  color: #0055ff; /* Electric Cobalt Blue */
+  text-transform: uppercase;
+  letter-spacing: 2.5px;
+  margin-bottom: 24px;
+}
+
+.editorial-desc {
+  font-family: var(--font-body);
+  font-size: 15.5px;
+  font-weight: 500;
+  line-height: 1.65;
+  color: rgba(0, 0, 0, 0.65);
+  max-width: 580px;
+  margin: 0 auto 32px auto;
+}
+
+/* Symmetrical Centered Hero Console Section */
+.editorial-console-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin-bottom: 80px;
+  z-index: 10;
+}
+
+.editorial-console-container {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  max-width: 480px;
+  position: relative;
+  animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+}
+
+/* Symmetrical Action Button Row */
+.editorial-action-row {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.editorial-btn-premium {
+  background: #000000;
+  color: #ffffff;
+  border: 1.5px solid #000000;
+  border-radius: 0px;
+  padding: 12px 28px;
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.editorial-btn-premium:hover {
+  background: #0055ff;
+  border-color: #0055ff;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 85, 255, 0.25);
+}
+
+.editorial-btn-premium:active {
+  transform: translateY(0);
+}
+
+.editorial-btn-secondary {
+  background: #ffffff;
+  color: #000000;
+  border: 1.5px solid #000000;
+  border-radius: 0px;
+  padding: 12px 28px;
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.03);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.editorial-btn-secondary:hover {
+  background: #000000;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.editorial-btn-secondary:active {
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   INTERACTIVE USER FLOW STYLES (LANDING COLLAGE, DNA, VISUAL TIMELINE & EXPORT)
+   ========================================================================== */
+
+/* Step 1 — Moving Album Cover Collage Background */
+/* Step 2 & 4 — Mixtape & Audio Waveform Loaders */
+.taste-loader-screen {
+  min-height: calc(100vh - 120px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  text-align: center;
+  animation: fadeIn 0.4s ease;
+}
+
+.taste-loader-wave-container {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 60px;
+  margin-bottom: 32px;
+}
+
+.taste-loader-wave-bar {
+  width: 5px;
+  background: #0055ff;
+  border-radius: 2px;
+  animation: waveBarHeight 1.4s ease-in-out infinite;
+}
+
+@keyframes waveBarHeight {
+  0%, 100% { height: 15px; }
+  50% { height: 60px; }
+}
+
+.taste-loader-label {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 900;
+  color: #000000;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Step 3 — Music Profile DNA Card */
+.dna-card {
+  width: 100%;
+  max-width: 540px;
+  background: #ffffff;
+  border: 1.5px solid #000000;
+  box-shadow: 0 10px 30px rgba(0, 85, 255, 0.05);
+  padding: 40px;
+  margin: 40px auto;
+  animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  z-index: 10;
+  position: relative;
+}
+
+.dna-badge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #0055ff;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  display: block;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+.dna-title {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 900;
+  color: #000000;
+  letter-spacing: -1.5px;
+  margin-bottom: 32px;
+  text-transform: uppercase;
+  border-bottom: 1.5px solid #000000;
+  padding-bottom: 12px;
+}
+
+.dna-bar-item {
+  margin-bottom: 24px;
+}
+
+.dna-bar-meta {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 900;
+  color: #000000;
+  margin-bottom: 8px;
+}
+
+.dna-bar-track {
+  width: 100%;
+  height: 8px;
+  background: rgba(0, 0, 0, 0.06);
+  position: relative;
+  overflow: hidden;
+}
+
+.dna-bar-fill {
+  height: 100%;
+  background: #0055ff; /* Electric Cobalt Blue */
+  transition: width 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dna-card-btn {
+  width: 100%;
+  margin-top: 24px;
+}
+
+/* Step 4 — Visual Timeline & Centerpiece Schedule Builder */
+.visual-timeline-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  width: 100%;
+  max-width: 1100px;
+  margin: 20px auto 60px auto;
+  gap: 32px;
+  z-index: 10;
+  position: relative;
+}
+
+@media (min-width: 992px) {
+  .visual-timeline-layout {
+    grid-template-columns: 1.2fr 0.8fr;
+  }
+}
+
+.timeline-column-left {
+  background: #ffffff;
+  border: 1.5px solid #000000;
+  padding: 32px;
+  box-shadow: 0 10px 30px rgba(0, 85, 255, 0.03);
+  display: flex;
+  flex-direction: column;
+}
+
+.timeline-column-right {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Visual Timeline Slots Grid */
+.timeline-slots-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.timeline-slot {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+  padding-bottom: 16px;
+}
+
+.timeline-slot:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.timeline-time-label {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: #0055ff;
+  min-width: 70px;
+  padding-top: 4px;
+  letter-spacing: 0.5px;
+}
+
+.timeline-card-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Active Slot card style */
+.timeline-active-card {
+  background: #ffffff;
+  border: 1.5px solid #000000;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  box-shadow: 3px 3px 0px #000000;
+  transition: all 0.2s ease;
+}
+
+.timeline-active-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 4px 4px 0px #0055ff;
+}
+
+.timeline-card-title {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 900;
+  color: #000000;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-transform: uppercase;
+}
+
+.timeline-card-duration {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.5);
+  margin-top: 4px;
+}
+
+.timeline-delete-btn {
+  background: none;
+  border: none;
+  font-size: 20px;
+  font-weight: 300;
+  color: rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+  line-height: 1;
+  padding: 0 4px;
+  transition: color 0.15s ease;
+}
+
+.timeline-delete-btn:hover {
+  color: #ff5252;
+}
+
+.timeline-empty-card {
+  background: rgba(0, 0, 0, 0.02);
+  border: 1px dashed rgba(0, 0, 0, 0.15);
+  padding: 16px;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  color: rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.timeline-empty-card:hover {
+  background: rgba(0, 85, 255, 0.03);
+  border-color: #0055ff;
+  color: #0055ff;
+}
+
+/* Activity Deck Option Cards */
+.activity-deck-section {
+  background: #ffffff;
+  border: 1.5px solid #000000;
+  padding: 24px;
+}
+
+.activity-deck-title {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+  padding-bottom: 8px;
+}
+
+.activity-deck-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.activity-deck-btn {
+  background: #ffffff;
+  border: 1px solid #000000;
+  padding: 10px 4px;
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 900;
+  color: #000000;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+}
+
+.activity-deck-btn:hover {
+  background: #ffeb3b; /* Highlighter yellow selection hover */
+  transform: translateY(-2px);
+  box-shadow: 2px 2px 0px #000000;
+}
+
+.activity-deck-emoji {
+  font-size: 18px;
+}
+
+/* Live Preview Side Card */
+.live-preview-section {
+  background: #ffffff;
+  border: 1.5px solid #000000;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.live-preview-title {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.live-preview-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #1DB954;
+  animation: pulse 1.2s infinite;
+}
+
+.live-preview-flow {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.live-preview-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: rgba(0, 85, 255, 0.03);
+  border-left: 3px solid #0055ff;
+}
+
+.live-preview-time {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: #000000;
+}
+
+.live-preview-bpm {
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 900;
+  color: #0055ff;
+}
+
+/* Step 5 — Playlist Output Screen & Symmetrical Poster Exports */
+.output-hero-section {
+  width: 100%;
+  max-width: 900px;
+  margin: 40px auto 60px auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 10;
+  position: relative;
+}
+
+.output-poster-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+  width: 100%;
+  align-items: flex-start;
+}
+
+@media (min-width: 768px) {
+  .output-poster-container {
+    grid-template-columns: 1.1fr 0.9fr;
+  }
+}
+
+/* Symmetrical poster card which users will screenshot */
+.poster-export-card {
+  background: #ffffff;
+  border: 3.5px solid #000000;
+  box-shadow: 12px 12px 0px #000000;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  max-width: 440px;
+  width: 100%;
+  margin: 0 auto;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.poster-export-card:hover {
+  transform: scale(1.02) rotate(1deg);
+}
+
+/* Authentic Risograph Ink Splatter texture overlay */
+.poster-export-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.08'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 5;
+}
+
+.poster-header-day {
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 900;
+  color: #000000;
+  letter-spacing: -2px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.poster-divider-bold {
+  height: 4px;
+  background: #000000;
+  margin: 20px 0;
+  width: 100%;
+}
+
+.poster-activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.poster-activity-row {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 900;
+  color: #000000;
+  text-transform: uppercase;
+}
+
+.poster-activity-duration {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  color: #0055ff;
+}
+
+.poster-footer-stats {
+  margin-top: 40px;
+  border-top: 1.5px solid #000000;
+  padding-top: 20px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.poster-footer-stat-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.poster-footer-stat-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: rgba(0, 0, 0, 0.4);
+  text-transform: uppercase;
+}
+
+.poster-footer-stat-val {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 900;
+  color: #000000;
+  margin-top: 4px;
+}
+
+.poster-badge-logo {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 18px;
+  color: #000000;
+  letter-spacing: -0.5px;
+  text-align: right;
+  margin-top: 32px;
+}
+
+.poster-badge-logo span {
+  color: #0055ff;
+}
+
+/* Modern blue pill open source link button */
+.editorial-open-source-sticker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #0055ff;
+  color: #ffffff;
+  padding: 10px 24px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  border-radius: 100px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 15px rgba(0, 85, 255, 0.25);
+  border: none;
+}
+
+.editorial-open-source-sticker:hover {
+  background: #0044cc;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 85, 255, 0.35);
+}
+
+/* Brutalist Range Slider */
+input[type=range].brutalist-slider {
+  -webkit-appearance: none;
+  width: 100%;
+  background: transparent;
+}
+
+input[type=range].brutalist-slider:focus {
+  outline: none;
+}
+
+input[type=range].brutalist-slider::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 4px;
+  cursor: pointer;
+  background: #000000;
+  border-radius: 0px;
+}
+
+input[type=range].brutalist-slider::-webkit-slider-thumb {
+  height: 14px;
+  width: 14px;
+  border-radius: 0px;
+  background: #0055ff;
+  border: 1.5px solid #000000;
+  cursor: pointer;
+  -webkit-appearance: none;
+  margin-top: -5px;
+  box-shadow: 1.5px 1.5px 0px #000000;
+  transition: background-color 0.1s ease;
+}
+
+input[type=range].brutalist-slider::-webkit-slider-thumb:hover {
+  background: #ffeb3b;
+}
+
+/* Inline quick select items hover */
+.quick-select-item {
+  transition: all 0.1s ease;
+}
+.quick-select-item:hover {
+  background: #ffeb3b !important;
+  transform: translateY(-1px);
+  box-shadow: 1.5px 1.5px 0px #000000;
+}
+
+/* ==========================================================================
+   PREMIUM CONSUMER MUSIC PRODUCT LAYOUTS (LINEAR, ARC, SPOTIFY WRAPPED VIBES)
+   ========================================================================== */
+
+/* Symmetrical Section wrappers */
+.product-section-wrapper {
+  width: 100%;
+  max-width: 1100px;
+  margin: 90px auto;
+  padding: 0 24px;
+  z-index: 10;
+  position: relative;
+  animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.product-section-title-mono {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 800;
+  color: #0055ff;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.product-section-heading {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4vw, 48px);
+  font-weight: 900;
+  letter-spacing: -2px;
+  text-transform: uppercase;
+  line-height: 1.0;
+  color: #000000;
+  margin-bottom: 16px;
+}
+
+.product-section-desc {
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: rgba(0,0,0,0.55);
+  max-width: 600px;
+  margin-bottom: 40px;
+  line-height: 1.6;
+}
+
+/* Interactive Timeline Preview Cards */
+.preview-timeline-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.preview-timeline-card {
+  background: #ffffff;
+  border: 1.5px solid #000000;
+  padding: 24px;
+  position: relative;
+  cursor: pointer;
+  box-shadow: 4px 4px 0px #000000;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.preview-timeline-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 8px 8px 0px #0055ff;
+}
+
+.preview-card-time {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: bold;
+  color: #0055ff;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.preview-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.preview-card-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: #000000;
+}
+
+.preview-card-bpm-badge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  background: rgba(0, 85, 255, 0.05);
+  border: 1px solid rgba(0, 85, 255, 0.12);
+  color: #0055ff;
+  padding: 3px 8px;
+  font-weight: bold;
+}
+
+.preview-card-hover-details {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: rgba(0,0,0,0.6);
+  border-top: 1px dashed rgba(0,0,0,0.1);
+  padding-top: 14px;
+  margin-top: 14px;
+  opacity: 0.8;
+  transition: opacity 0.2s ease;
+}
+
+.preview-timeline-card:hover .preview-card-hover-details {
+  opacity: 1;
+}
+
+/* Linear-inspired Features Grid */
+.features-product-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 24px;
+}
+
+.feature-product-card {
+  background: #ffffff;
+  border: 1.5px solid #000000;
+  padding: 32px;
+  box-shadow: 4px 4px 0px #000000;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 220px;
+  transition: all 0.2s ease;
+}
+
+.feature-product-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 6px 6px 0px #0055ff;
+}
+
+.feature-card-col-4 {
+  grid-column: span 6;
+}
+
+.feature-card-col-2 {
+  grid-column: span 6;
+}
+
+@media (min-width: 768px) {
+  .feature-card-col-4 {
+    grid-column: span 4;
+  }
+  .feature-card-col-2 {
+    grid-column: span 2;
+  }
+}
+
+.feature-card-icon {
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+.feature-card-title {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: #000000;
+  margin-bottom: 10px;
+}
+
+.feature-card-desc {
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  color: rgba(0,0,0,0.55);
+  line-height: 1.5;
+}
+
+/* Premium Output Showcase */
+.showcase-product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 32px;
+}
+
+.showcase-product-card {
+  background: #ffffff;
+  border: 2px solid #000000;
+  box-shadow: 8px 8px 0px #000000;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.showcase-product-card:hover {
+  transform: scale(1.02) rotate(1deg);
+  box-shadow: 12px 12px 0px #0055ff;
+}
+
+/* Spotify Wrapped listening DNA progress rows */
+.wrapped-dna-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background: #ffffff;
+  border: 1.5px solid #000000;
+  padding: 32px;
+  box-shadow: 5px 5px 0px #000000;
+}
+
+.wrapped-dna-bar-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wrapped-dna-meta {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.wrapped-dna-bar-track {
+  width: 100%;
+  height: 12px;
+  background: rgba(0,0,0,0.06);
+  position: relative;
+  overflow: hidden;
+}
+
+.wrapped-dna-bar-fill {
+  height: 100%;
+  background: #0055ff;
+  transition: width 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Y2K STORYTELLING MUSIC PLAYER LAYOUT */
+.split-story-layout {
+  display: flex;
+  width: 100%;
+  max-width: 1100px;
+  margin: 40px auto 90px auto;
+  padding: 0 24px;
+  gap: 60px;
+  position: relative;
+  z-index: 10;
+}
+
+.story-scroll-column {
+  flex: 1.25;
+  display: flex;
+  flex-direction: column;
+  gap: 120px;
+}
+
+.sticky-player-column {
+  flex: 0.75;
+  position: sticky;
+  top: 110px;
+  height: calc(100vh - 180px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 95;
+}
+
+@media (max-width: 991px) {
+  .split-story-layout {
+    flex-direction: column;
+    gap: 40px;
+  }
+  .story-scroll-column {
+    flex: 1;
+    gap: 60px;
+  }
+  .sticky-player-column {
+    position: relative;
+    top: 0;
+    height: auto;
+    width: 100%;
+    margin-bottom: 20px;
+  }
+}
+
+/* Y2K Portable Music Player Hardware Styling */
+.y2k-player-shell {
+  width: 290px;
+  height: 460px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  border: 3px solid #000000;
+  border-radius: 40px;
+  box-shadow: 12px 12px 0px #000000;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  background-image: radial-gradient(rgba(0, 85, 255, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Backlit glass digital screen (Monochrome retro LCD with cyan glow) */
+.y2k-player-screen {
+  width: 100%;
+  height: 155px;
+  background: #08121a;
+  border: 2.5px solid #000000;
+  border-radius: 14px;
+  box-shadow: inset 0 0 16px rgba(0, 240, 255, 0.35);
+  color: #00f0ff;
+  font-family: var(--font-mono);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-shadow: 0 0 3px #00f0ff;
+  font-size: 13.5px;
+  letter-spacing: 0.5px;
+  line-height: 1.4;
+  overflow: hidden;
+}
+
+.y2k-screen-title {
+  font-weight: 900;
+  font-size: 10px;
+  text-transform: uppercase;
+  border-bottom: 1.5px solid rgba(0, 240, 255, 0.25);
+  padding-bottom: 4px;
+  margin-bottom: 6px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.y2k-screen-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  font-size: 11px;
+}
+
+.y2k-screen-blinking-bar {
+  animation: pulse 1.2s infinite;
+}
+
+/* Y2K Circular Tactile Click Wheel */
+.y2k-player-wheel {
+  width: 175px;
+  height: 175px;
+  border-radius: 50%;
+  border: 3px solid #000000;
+  background: #fbfbfc;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.y2k-player-wheel:hover {
+  transform: rotate(5deg);
+}
+
+.y2k-wheel-center {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: 3px solid #000000;
+  background: #eae9f2;
+  z-index: 5;
+  transition: background 0.15s;
+}
+
+.y2k-wheel-center:hover {
+  background: #ffeb3b; /* Highlighter select button hover */
+}
+
+/* Wheel physical hardware button labels */
+.y2k-wheel-label-top {
+  position: absolute;
+  top: 10px;
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 9.5px;
+  color: #000000;
+  letter-spacing: 0.5px;
+}
+
+.y2k-wheel-label-bottom {
+  position: absolute;
+  bottom: 10px;
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 9.5px;
+  color: #000000;
+}
+
+.y2k-wheel-label-left {
+  position: absolute;
+  left: 10px;
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 9.5px;
+  color: #000000;
+}
+
+.y2k-wheel-label-right {
+  position: absolute;
+  right: 10px;
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 9.5px;
+  color: #000000;
+}
+
+/* Y2K player charging indicator dot */
+.y2k-charging-dot {
+  width: 5px;
+  height: 5px;
+  background: #00f0ff;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #00f0ff;
+  animation: pulse 1.5s infinite;
+  position: absolute;
+  top: 14px;
+  right: 28px;
+}
+
+/* Fake Timeline preview cards visual snapping */
+.mock-timeline-active-slot {
+  background: #ffffff;
+  border: 1.5px solid #000000;
+  padding: 12px 16px;
+  box-shadow: 3px 3px 0px #0055ff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  animation: fadeUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.mock-timeline-empty-slot {
+  background: rgba(0,0,0,0.01);
+  border: 1px dashed rgba(0,0,0,0.15);
+  padding: 12px 16px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: rgba(0,0,0,0.4);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.mock-timeline-empty-slot:hover {
+  background: rgba(0,85,255,0.03);
+  border-color: #0055ff;
+  color: #0055ff;
+}
+
+
+
+
+
+
